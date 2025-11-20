@@ -13,26 +13,16 @@ def is_correct_bracket_seq(s: str) -> bool:
     Returns:
         True, если последовательность правильная, иначе False.
     """
-    # Используем list как стек
     stack = []
 
-    # Словарь закрывающих скобок на соответствующие открывающие
     mapping = {")": "(", "]": "[", "}": "{"}
+    opening = {"(", "[", "{"}          # O(1) проверка открывающих скобок
 
-    for char in s:
-        if char in mapping.values():
-            # Если символ — открывающая скобка, помещаем его в стек
+    for char in s:                     # используем параметр s
+        if char in opening:
             stack.append(char)
-        elif char in mapping.keys():
-            # Если символ — закрывающая скобка
-            # Проверяем, что стек не пуст
-            # И что верхний элемент стека соответствует открывающей скобке
+        elif char in mapping:          # char гарантированно закрывающая скобка
             if not stack or stack.pop() != mapping[char]:
                 return False
 
-    # После прохода по всей строке,
-    # стек должен быть пуст для правильной последовательности.
-
-    # Пустая строка '""' сразу вернет True,
-    # так как stack будет пуст (len(stack) == 0).
     return not stack

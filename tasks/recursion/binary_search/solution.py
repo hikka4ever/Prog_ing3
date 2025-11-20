@@ -9,9 +9,10 @@ def binary_search(arr: list[int], target: int) -> int:
 
     Возвращает индекс найденного элемента или -1, если элемент отсутствует.
     """
-    left, right = 0, len(arr) - 1
+    def _recursive_search(left: int, right: int) -> int:
+        if left > right:
+            return -1
 
-    while left <= right:
         # Вычисляем средний индекс,
         # избегая переполнения для очень больших массивов
         mid = left + (right - left) // 2
@@ -20,9 +21,9 @@ def binary_search(arr: list[int], target: int) -> int:
             return mid
         elif arr[mid] < target:
             # Целевое значение в правой половине
-            left = mid + 1
+            return _recursive_search(mid + 1, right)
         else:
             # Целевое значение в левой половине
-            right = mid - 1
+            return _recursive_search(left, mid - 1)
 
-    return -1
+    return _recursive_search(0, len(arr) - 1)

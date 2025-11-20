@@ -26,7 +26,7 @@ def sll_to_list(head):
     return result
 
 
-def test():
+def test_remove_head():
     """Удаление элемента с индексом 0 (головы списка)."""
     # Список: 1 -> 2 -> 3
     head = list_to_singly_linked_list([1, 2, 3])
@@ -34,6 +34,8 @@ def test():
     new_head = solution(head, 0)
     assert sll_to_list(new_head) == [2, 3]
 
+
+def test_remove_middle():
     """Удаление элемента из середины списка (idx=1)."""
     # Список: 10 -> 20 -> 30 -> 40
     head = list_to_singly_linked_list([10, 20, 30, 40])
@@ -41,6 +43,8 @@ def test():
     new_head = solution(head, 1)
     assert sll_to_list(new_head) == [10, 30, 40]
 
+
+def test_remove_last():
     """Удаление последнего элемента списка."""
     # Список: "A" -> "B" -> "C"
     head = list_to_singly_linked_list(["A", "B", "C"])
@@ -48,6 +52,8 @@ def test():
     new_head = solution(head, 2)
     assert sll_to_list(new_head) == ["A", "B"]
 
+
+def test_remove_single_element():
     """Удаление единственного элемента в списке (idx=0)."""
     # Список: 5
     head = list_to_singly_linked_list([5])
@@ -55,6 +61,8 @@ def test():
     new_head = solution(head, 0)
     assert new_head is None
 
+
+def test_complexity_check():
     """
     Проверка алгоритмической сложности O(N).
     Удаление элемента по индексу требует обхода списка, что является O(N).

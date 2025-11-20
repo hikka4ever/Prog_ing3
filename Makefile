@@ -11,7 +11,10 @@ ALEMBIC_INI := alembic.ini
 
 
 lint-all:
-	poetry run pre-commit run --all-files
+  poetry run pre-commit run --all-files
 
 test:
-	poetry run pytest ./tests
+  poetry run pytest ./tests
+
+test:
+	python -m pytest -q
